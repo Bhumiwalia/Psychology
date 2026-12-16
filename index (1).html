@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rocket Health - Mental Healthcare</title>
+
+  <!-- Google Font for nicer typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Our own stylesheet -->
+  <style>
+/* =========================================
+   COLOR VARIABLES
+   We store the main colors here once so we
+   don't have to repeat the same codes again
+   and again all over the file.
+========================================= */
+:root {
+  --primary-color: #e8491d;   /* orange-red brand color, used on buttons */
+  --dark-color: #1d1d2c;      /* dark navy, used for text and footer */
+  --light-bg: #fdf3ea;        /* soft cream background for hero section */
+  --gray-text: #5f5f6e;       /* gray used for paragraph text */
+  --white: #ffffff;
+  --border-color: #eee2d8;
+}
+
+/* =========================================
+   BASIC RESET
+   Removes default spacing browsers add and
+   makes width calculations easier to reason about.
+========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  color: var(--dark-color);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* A simple reusable wrapper to keep content centered
+   and stop it from stretching too wide on large screens. */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background-color: #c93c15;
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-white {
+  background-color: var(--white);
+  color: var(--primary-color);
+}
+
+.btn-white:hover {
+  background-color: #f2f2f2;
+}
+
+/* =========================================
+   HEADER / NAVIGATION (Flexbox)
+========================================= */
+.header {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--primary-color);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.nav-links a {
+  font-weight: 500;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+/* =========================================
+   HERO SECTION (Flexbox: text on one side,
+   image on the other)
+========================================= */
+.hero {
+  background-color: var(--light-bg);
+  padding: 70px 0;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  flex: 1 1 400px;
+}
+
+.eyebrow {
+  color: var(--primary-color);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.hero-text h1 {
+  font-size: 2.6rem;
+  margin-bottom: 20px;
+}
+
+.hero-para {
+  color: var(--gray-text);
+  margin-bottom: 28px;
+  max-width: 520px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pill-btn {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.pill-btn:hover {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.hero-image {
+  flex: 1 1 280px;
+  text-align: center;
+}
+
+.hero-image img {
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   NORMALISE STRIP
+========================================= */
+.normalise-strip {
+  background-color: var(--dark-color);
+  color: var(--white);
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   SERVICES SECTION (CSS Grid for cards)
+========================================= */
+.services {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  color: var(--gray-text);
+  max-width: 500px;
+  margin: 0 auto 40px auto;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  text-align: left;
+}
+
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 28px;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--gray-text);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   TESTIMONIALS (CSS Grid, 2 columns)
+========================================= */
+.testimonials {
+  background-color: var(--light-bg);
+  padding: 80px 0;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  text-align: left;
+}
+
+.testimonial-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.testimonial-card p {
+  color: var(--gray-text);
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.testimonial-card span {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* =========================================
+   COMMUNITY SECTION (Flexbox)
+========================================= */
+.community {
+  padding: 80px 0;
+}
+
+.community-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.community-text {
+  flex: 1 1 400px;
+}
+
+.community-text h2 {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.community-text p {
+  color: var(--gray-text);
+  margin-bottom: 24px;
+}
+
+.community-image {
+  flex: 1 1 280px;
+  text-align: center;
+}
+
+.community-image img {
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   FAQ SECTION (native <details> element,
+   no JavaScript needed for the open/close)
+========================================= */
+.faq {
+  padding: 80px 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.faq-item {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+}
+
+.faq-item summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-item summary:focus {
+  outline: 2px solid var(--primary-color);
+}
+
+.faq-item p {
+  color: var(--gray-text);
+  margin-top: 12px;
+}
+
+/* =========================================
+   CALL TO ACTION BANNER
+========================================= */
+.cta {
+  background-color: var(--primary-color);
+  color: var(--white);
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.cta h2 {
+  font-size: 2rem;
+  margin-bottom: 14px;
+}
+
+.cta p {
+  margin-bottom: 26px;
+}
+
+/* =========================================
+   FOOTER (CSS Grid for the columns)
+========================================= */
+.footer {
+  background-color: var(--dark-color);
+  color: var(--white);
+  padding: 60px 0 20px 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.footer-col h4 {
+  margin-bottom: 16px;
+}
+
+.footer-col a {
+  display: block;
+  color: #c7c7d1;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.footer-col a:hover {
+  color: var(--white);
+}
+
+.copyright {
+  text-align: center;
+  color: #9999a5;
+  font-size: 0.85rem;
+  border-top: 1px solid #3a3a4a;
+  padding-top: 20px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (Media Queries)
+========================================= */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+
+  .nav-bar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header class="header">
+    <div class="container nav-bar">
+      <div class="logo">Rocket <span>Health</span></div>
+
+      <nav class="nav-links">
+        <a href="#services">Therapy</a>
+        <a href="#services">Psychiatry</a>
+        <a href="#services">ADHD</a>
+        <a href="#testimonials">Sexual Health</a>
+        <a href="#faq">Women's Health</a>
+        <a href="#footer">About Us</a>
+      </nav>
+
+      <a href="#cta" class="btn btn-primary">Get Started</a>
+    </div>
+  </header>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section class="hero">
+    <div class="container hero-content">
+
+      <div class="hero-text">
+        <p class="eyebrow">You are not alone</p>
+        <h1>It's okay, not to be okay</h1>
+        <p class="hero-para">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Rocket Health
+          can help you find judgement free and confidential care for all mental
+          and emotional concerns, big or small.
+        </p>
+
+        <!-- Quick link pill buttons -->
+        <div class="hero-buttons">
+          <a href="#services" class="pill-btn">Online Therapy &rarr;</a>
+          <a href="#services" class="pill-btn">Psychiatry &rarr;</a>
+          <a href="#services" class="pill-btn">ADHD &rarr;</a>
+          <a href="#services" class="pill-btn">Couple's Therapy &rarr;</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="https://www.rockethealth.app/images/Group-3.png" alt="Discreet and holistic care illustration">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ NORMALISE STRIP ============ -->
+  <section class="normalise-strip">
+    <p>Normalise Therapy &bull; Normalise Seeking Help &bull; Normalise Mental Health &bull; Normalise Medication</p>
+  </section>
+
+  <!-- ============ SERVICES / FEATURE CARDS ============ -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2>Mental Health</h2>
+      <p class="section-subtitle">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+      </p>
+
+      <div class="cards-grid">
+
+        <div class="card">
+          <img src="https://www.rockethealth.app/images/60efd69b25417175d721dc8e_registered.png" alt="Registered psychiatrists icon">
+          <h3>Registered psychiatrists and therapists</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://www.rockethealth.app/images/60efd68f5744423a1fdfbfbe_censored.png" alt="Confidential care icon">
+          <h3>Completely confidential care</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://www.rockethealth.app/images/60efd69b88f6a6aae281ea04_medical.png" alt="Personalised treatment icon">
+          <h3>Personalised and evidence based treatment</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://www.rockethealth.app/images/60efd69b280dc345deeab303_group.png" alt="For everyone icon">
+          <h3>For everyone - Men, Women, LGBTQ+</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://www.rockethealth.app/images/60efd69b45789a8a746d71b5_stethoscope.png" alt="Made by doctors icon">
+          <h3>Made by doctors</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://www.rockethealth.app/images/medicine.png" alt="Medicine delivery icon">
+          <h3>Discreet delivery of medicines</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <h2>We Heard You</h2>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit. It really helped me cope with my stress and anxiety."</p>
+          <span>&mdash; Abhishek</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"Lorem ipsum dolor sit amet. I genuinely feel better after talking to my therapist regularly."</p>
+          <span>&mdash; Anonymous</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"Lorem ipsum dolor sit amet, consectetur. I felt secure and was able to speak my mind freely."</p>
+          <span>&mdash; Vinit</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"Lorem ipsum dolor sit amet, adipiscing elit. Hope to go back for many more sessions."</p>
+          <span>&mdash; Anonymous</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMMUNITY SECTION ============ -->
+  <section class="community">
+    <div class="container community-content">
+      <div class="community-text">
+        <h2>Our Community</h2>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. At Rocket Health
+          we don't just treat you, we also welcome you to join our community to
+          find peers who understand what you are going through.
+        </p>
+        <a href="#" class="btn btn-primary">Know More</a>
+      </div>
+      <div class="community-image">
+        <img src="https://www.rockethealth.app/images/60ebf9c5a4eb85190a3860ba_Group-2-1.png" alt="Support group illustration">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ SECTION ============ -->
+  <!-- Uses the native <details> tag so it opens/closes without any JavaScript -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+
+      <details class="faq-item">
+        <summary>What is counseling?</summary>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Will my sessions be confidential?</summary>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How many sessions will I have to attend?</summary>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is online therapy as effective as in-person therapy?</summary>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CALL TO ACTION BANNER ============ -->
+  <section class="cta" id="cta">
+    <div class="container">
+      <h2>Feel like you again</h2>
+      <p>Take care of your mental health - affordably, reliably, and on your own schedule.</p>
+      <a href="#" class="btn btn-white">Get Help Now</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+
+      <div class="footer-col">
+        <h4>Rocket Health</h4>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Popular</h4>
+        <a href="#services">Mental Health</a>
+        <a href="#">Men's Health</a>
+        <a href="#">Women's Health</a>
+        <a href="#">For Business</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="#">How It Works</a>
+        <a href="#">About Us</a>
+        <a href="#testimonials">Testimonials</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+      </div>
+
+    </div>
+
+    <p class="copyright">&copy; HealthRx Ventures. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
